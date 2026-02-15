@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package notification;
+
+option java_package = "com.akhilsharma.notification.proto";
+option java_multiple_files = true;
+
+service NotificationService {
+  rpc sendNotification(NotificationRequest) returns (NotificationResponse);
+}
+
+message NotificationRequest {
+  string type = 1;
+  string message = 2;
+}
+
+message NotificationResponse {
+  string message = 1;
+}
